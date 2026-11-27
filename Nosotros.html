@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nosotras | Huellitas de Esperanza</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Estilo1.css">
+
+    <style>
+        /* ENCABEZADO */
+
+        .nosotros-hero {
+            background: linear-gradient(135deg, #a45d3c, #d69b64);
+            color: white;
+            text-align: center;
+            padding: 160px 8% 90px;
+        }
+
+        .nosotros-hero h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            margin-bottom: 15px;
+        }
+
+        .nosotros-hero p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* HISTORIA */
+
+        .historia {
+            background: #fffaf4;
+            text-align: center;
+        }
+
+        .historia-contenido {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .historia h2,
+        .titulo-seccion {
+            color: #a45d3c;
+            font-size: 34px;
+            margin-bottom: 25px;
+        }
+
+        .historia p {
+            color: #695346;
+            line-height: 2;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .historia-icono {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        /* MISION Y VISION */
+
+        .mision-vision {
+            background: #f1e4d6;
+        }
+
+        .mv-contenedor {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(91,58,37,.08);
+            transition: .3s;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .mv-card .emoji {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .mv-card h3 {
+            color: #a45d3c;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .mv-card p {
+            color: #806c5e;
+            line-height: 1.9;
+        }
+
+        /* VALORES */
+
+        .valores {
+            background: #fffaf4;
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .valor-card {
+            background: white;
+            padding: 30px 25px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(91,58,37,.08);
+            border-bottom: 4px solid #d69b64;
+            transition: .3s;
+        }
+
+        .valor-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .valor-card .emoji {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .valor-card h3 {
+            color: #a45d3c;
+            margin-bottom: 12px;
+        }
+
+        .valor-card p {
+            color: #806c5e;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* EQUIPO */
+
+        .equipo {
+            background: #f1e4d6;
+            text-align: center;
+        }
+
+        .equipo-descripcion {
+            max-width: 650px;
+            margin: 0 auto 45px;
+            color: #806c5e;
+            line-height: 1.8;
+        }
+
+        .equipo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 280px));
+            justify-content: center;
+            gap: 35px;
+        }
+
+        .integrante-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(91,58,37,.10);
+            transition: .3s;
+        }
+
+        .integrante-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(91,58,37,.15);
+        }
+
+        .integrante-card img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #f1e4d6;
+            margin-bottom: 20px;
+        }
+
+        .integrante-card h3 {
+            color: #a45d3c;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .integrante-card p {
+            color: #806c5e;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .equipo-frase {
+            margin-top: 45px;
+            color: #a45d3c;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* BOTON VOLVER */
+
+        .volver {
+            display: inline-block;
+            margin-top: 30px;
+            background: #c47b50;
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .volver:hover {
+            background: #a45d3c;
+            transform: translateY(-4px);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            .mv-contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            .valores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .equipo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .historia h2,
+            .titulo-seccion {
+                font-size: 28px;
+            }
+
+        }
+
+        @media(max-width: 480px) {
+
+            .valores-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nosotros-hero {
+                padding: 140px 7% 70px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="logo">
+        🐾 Huellitas <span>de Esperanza</span>
+    </div>
+
+    <button class="menu-btn" id="menuBtn"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="navbar">
+        ☰
+    </button>
+
+    <nav id="navbar">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#propuesta">Beneficios</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#equipo">Nuestro equipo</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- PORTADA -->
+
+    <section class="nosotros-hero">
+
+        <h1>Conoce nuestra historia 🐾</h1>
+
+        <p>
+            Detrás de cada camita existe una historia de amor,
+            solidaridad y esperanza. Somos un proyecto que busca
+            transformar la vida de los animales que más lo necesitan.
+        </p>
+
+    </section>
+
+    <!-- HISTORIA -->
+
+    <section class="historia" id="historia">
+
+        <div class="historia-contenido">
+
+            <div class="historia-icono">❤️🐶🐱</div>
+
+            <h2>¿Quiénes somos?</h2>
+
+            <p>
+                Huellitas de Esperanza nació de una idea que surgió
+                al observar la realidad de muchos perros y gatos
+                que viven en las calles o en refugios sin contar
+                con un lugar cómodo y seguro donde descansar.
+                Nos preguntamos cómo podíamos ayudar a mejorar
+                su calidad de vida mediante una acción solidaria.
+            </p>
+
+            <p>
+                Nuestro proyecto busca resolver la falta de espacios
+                adecuados para el descanso de estos animalitos,
+                elaborando camas cómodas que posteriormente
+                son donadas gratuitamente a refugios y animales
+                en situación de calle.
+            </p>
+
+            <p>
+                Somos Dalma y Valeri, dos personas que compartimos
+                el amor por los animales y el deseo de generar
+                un cambio positivo. Juntas creamos Huellitas de
+                Esperanza con el propósito de demostrar que,
+                mediante pequeños gestos, podemos brindar
+                bienestar, cariño y nuevas oportunidades.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MISION Y VISION -->
+
+    <section class="mision-vision">
+
+        <div class="section-title">
+
+            <h2 class="titulo-seccion">
+                Nuestro propósito
+            </h2>
+
+            <p>
+                Cada paso que damos tiene una razón:
+                construir un mundo más solidario con los animales.
+            </p>
+
+        </div>
+
+        <div class="mv-contenedor">
+
+            <article class="mv-card">
+
+                <div class="emoji">🎯</div>
+
+                <h3>Nuestra misión</h3>
+
+                <p>
+                    Elaborar camas cómodas y accesibles para perros
+                    y gatos en situación de calle y refugios,
+                    promoviendo su bienestar mediante donaciones
+                    solidarias. Buscamos fomentar el respeto,
+                    la empatía y el compromiso hacia los animales
+                    que necesitan nuestra ayuda.
+                </p>
+
+            </article>
+
+            <article class="mv-card">
+
+                <div class="emoji">🌟</div>
+
+                <h3>Nuestra visión</h3>
+
+                <p>
+                    Ser un emprendimiento solidario reconocido
+                    por contribuir al bienestar animal e inspirar
+                    a más personas a participar en acciones
+                    de ayuda y protección para los animales.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- VALORES -->
+
+    <section class="valores">
+
+        <div class="section-title">
+
+            <h2 class="titulo-seccion">
+                Los valores que nos representan
+            </h2>
+
+            <p>
+                Son los principios que guían nuestras acciones
+                y nos motivan a seguir creciendo.
+            </p>
+
+        </div>
+
+        <div class="valores-grid">
+
+            <article class="valor-card">
+
+                <div class="emoji">❤️</div>
+
+                <h3>Amor</h3>
+
+                <p>
+                    Trabajamos con cariño y dedicación
+                    para brindar bienestar a cada animalito.
+                </p>
+
+            </article>
+
+            <article class="valor-card">
+
+                <div class="emoji">🤝</div>
+
+                <h3>Solidaridad</h3>
+
+                <p>
+                    Compartimos nuestros recursos y esfuerzos
+                    para ayudar a quienes más lo necesitan.
+                </p>
+
+            </article>
+
+            <article class="valor-card">
+
+                <div class="emoji">🐾</div>
+
+                <h3>Empatía</h3>
+
+                <p>
+                    Reconocemos las necesidades de los animales
+                    y buscamos mejorar sus condiciones de vida.
+                </p>
+
+            </article>
+
+            <article class="valor-card">
+
+                <div class="emoji">🌱</div>
+
+                <h3>Responsabilidad</h3>
+
+                <p>
+                    Cumplimos nuestros compromisos y trabajamos
+                    con dedicación en cada donación.
+                </p>
+
+            </article>
+
+            <article class="valor-card">
+
+                <div class="emoji">✨</div>
+
+                <h3>Compromiso</h3>
+
+                <p>
+                    Mantenemos nuestro esfuerzo constante
+                    para alcanzar nuestros objetivos solidarios.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- NUESTRO EQUIPO -->
+
+    <section class="equipo" id="equipo">
+
+        <div class="section-title">
+
+            <h2 class="titulo-seccion">
+                Las personas detrás del proyecto
+            </h2>
+
+            <p class="equipo-descripcion">
+                Somos un equipo unido por el amor hacia los animales
+                y las ganas de construir un futuro mejor para ellos.
+            </p>
+
+        </div>
+
+        <div class="equipo-grid">
+
+            <!-- INTEGRANTE 1 -->
+
+            <article class="integrante-card">
+
+                <img
+                    src="Dalma.jpg"
+                    alt="Fotografía de Dalma">
+
+                <h3>Dalma</h3>
+
+                <p>
+                    Cofundadora de Huellitas de Esperanza.
+                    Comprometida con el bienestar animal
+                    y las acciones solidarias.
+                </p>
+
+            </article>
+
+            <!-- INTEGRANTE 2 -->
+
+            <article class="integrante-card">
+
+                <img
+                    src="Valeri.jpg"
+                    alt="Fotografía de Valeri">
+
+                <h3>Valeri</h3>
+
+                <p>
+                    Cofundadora de Huellitas de Esperanza.
+                    Motivada por ayudar a los animales
+                    y promover la solidaridad.
+                </p>
+
+            </article>
+
+        </div>
+
+        <p class="equipo-frase">
+            "Juntas sembramos esperanza, una huellita a la vez." ❤️
+        </p>
+
+        <a href="index.html" class="volver">
+            ← Volver al inicio
+        </a>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>🐾 Huellitas de Esperanza</h3>
+
+    <p>Un pequeño gesto puede cambiar una vida.</p>
+
+    <p>Integrantes: <span>Dalma y Valeri</span></p>
+
+    <p>© 2026 Huellitas de Esperanza | Hecho con amor ❤️</p>
+
+</footer>
+
+<!-- MENU HAMBURGUESA -->
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+function cerrarMenu() {
+
+    navbar.classList.remove("active");
+
+    menuBtn.textContent = "☰";
+
+    menuBtn.setAttribute("aria-expanded", "false");
+
+    menuBtn.setAttribute("aria-label", "Abrir menú");
+
+}
+
+menuBtn.addEventListener("click", () => {
+
+    const abierto = navbar.classList.toggle("active");
+
+    menuBtn.textContent = abierto ? "✕" : "☰";
+
+    menuBtn.setAttribute("aria-expanded", abierto);
+
+    menuBtn.setAttribute(
+        "aria-label",
+        abierto ? "Cerrar menú" : "Abrir menú"
+    );
+
+});
+
+document.querySelectorAll("#navbar a").forEach(link => {
+
+    link.addEventListener("click", cerrarMenu);
+
+});
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+        cerrarMenu();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
